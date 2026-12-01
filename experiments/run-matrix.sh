@@ -86,23 +86,33 @@ run_cell() {  # dir policy duration mtbf
 
 cell_mtbf() { [[ $1 == *@* ]] && echo "${1##*@}" || echo "$MTBF"; }
 cell_dir() { local p=${1%@*}; echo "$OUT/m$(cell_mtbf "$1")/${p//[:.]/-}"; }
+# the folder of each listed cell, in order; a cell listed twice (a drift check)
+# gets its own folder for the repeat: name-r2, name-r3
+cell_dirs() {
+  local cell d k; local -A seen=()
+  for cell in $CELLS; do
+    [[ $cell == ref ]] && continue
+    d=$(cell_dir "$cell"); k=${seen[$d]:-1}; seen[$d]=$((k + 1))
+    (( k > 1 )) && d="$d-r$k"
+    echo "$cell $d"
+  done
+}
 
 # a group is kept on resume only if all its cells finished, all in one boot
 group_done() {  # mtbf
-  local cell boots=""
-  for cell in $CELLS; do
-    [[ $cell == ref ]] && continue
+  local cell d boots=""
+  while read -r cell d; do
     [[ $(cell_mtbf "$cell") == "$1" ]] || continue
-    grep -q '^finished:' "$(cell_dir "$cell")/cell.txt" 2>/dev/null || return 1
-    boots+="$(sed -n 's/^boot: //p' "$(cell_dir "$cell")/cell.txt")"$'\n'
-  done
+    grep -q '^finished:' "$d/cell.txt" 2>/dev/null || return 1
+    boots+="$(sed -n 's/^boot: //p' "$d/cell.txt")"$'\n'
+  done < <(cell_dirs)
   [[ $(sort -u <<< "$boots" | grep -c .) == 1 ]]
 }
 
 run_cell "$OUT/warmup-$BOOT" none "$WARMUP_DURATION" 0
 declare -A redo=()
-for cell in $CELLS; do
-  [[ $cell == ref ]] && { run_cell "$OUT/ref-$BOOT" none "$REF_DURATION" 0; continue; }
+[[ " $CELLS " == *" ref "* ]] && run_cell "$OUT/ref-$BOOT" none "$REF_DURATION" 0
+while read -r cell d; do
   m=$(cell_mtbf "$cell")
   if [[ -z ${redo[$m]+x} ]]; then
     if [[ $RESUME == 1 ]] && group_done "$m"; then redo[$m]=0; else redo[$m]=1; fi
@@ -114,8 +124,8 @@ for cell in $CELLS; do
     fi
     echo "group mtbf=$m: $([[ ${redo[$m]} == 1 ]] && echo run || echo kept)" >> "$OUT/matrix.txt"
   fi
-  [[ ${redo[$m]} == 1 ]] && run_cell "$(cell_dir "$cell")" "${cell%@*}" "$DURATION" "$m"
-done
+  [[ ${redo[$m]} == 1 ]] && run_cell "$d" "${cell%@*}" "$DURATION" "$m" < /dev/null
+done < <(cell_dirs)
 echo "done: $(date -Is)" >> "$OUT/matrix.txt"
 mirror
 [[ $SHUTDOWN == 1 ]] && sudo shutdown -h +2

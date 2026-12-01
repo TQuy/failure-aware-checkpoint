@@ -25,3 +25,24 @@ unfinished group was rerun on the new boot. Only folders whose `cell.txt` says
 `finished:` are used.
 
 `w13/w13_table.md` is built by `python experiments/w13_table.py results`.
+
+## Week 14 update runs, 1 December 2026
+
+`w14/large/m0/fixed-N/` holds GPT-2 large without kills, the two-phase
+checkpointer at a fixed interval of N steps, 1-hour runs (17, 42, 53, 83,
+106 and a repeated 17, `fixed-17-r2`, to check step-time drift). `w14/small/m900/`
+holds GPT-2 small (batch 16) at one failure per 15 minutes: CheckFreq 1% and 5%
+and the failure-aware rule, one seed, shared kill times. Both ran on one boot of
+pair 1 with no spot stop.
+
+`w14/w14_table.md` is built by `python experiments/w14_table.py results`. It
+also remeasures the Week 13 saving-cost ablation: the accounting's
+`slowdown_s` counts only steps slower than the clean mean, which adds the
+positive half of the step-time noise, and every life's first save stalls
+about 5 s. The table keeps the slowdown's sign and reports the first save
+separately. `w13/w13_ablation.md` is kept as it was written; read its section 2
+together with section 4 of `w14_table.md`.
+
+In the kill-free runs the accounting residual (up to 18 s) is the end of the
+run: the 1-hour limit stops training while a write is in flight and the
+process waits for it before exiting.

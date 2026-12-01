@@ -1,0 +1,3 @@
+{"t": 1796108951.4506917, "src": "supervisor", "event": "run_start", "duration": 3600.0, "kills": [], "cmd": ["python3", "examples/train_gpt2.py", "--model", "gpt2-large", "--policy", "fixed:53", "--grad-ckpt", "--batch", "4", "--seq", "512", "--seed", "0", "--data-dir", "/home/quynt/data", "--ckpt-dir", "/mnt/store/ckpt--home-quynt-results-w14-large-m0-fixed-53", "--record", "/home/quynt/results/w14-large/m0/fixed-53/train.jsonl"]}
+{"t": 1796108951.4513333, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 27386}
+{"t": 1796112570.110558, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 3618.659863471985}

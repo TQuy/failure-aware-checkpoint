@@ -1,0 +1,1 @@
+ref checkfreq:0.01@900 checkfreq:0.05@900 failure-aware:900@900

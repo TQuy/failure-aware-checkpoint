@@ -1,0 +1,11 @@
+{"t": 1796128232.3555663, "src": "supervisor", "event": "run_start", "duration": 3600.0, "kills": [129.86195769855829, 1822.002596577121, 3120.6746293891174, 3385.691974593954], "cmd": ["python3", "examples/train_gpt2.py", "--model", "gpt2", "--policy", "checkfreq:0.05", "--grad-ckpt", "--batch", "16", "--seq", "512", "--seed", "0", "--data-dir", "/home/quynt/data", "--ckpt-dir", "/mnt/store/ckpt--home-quynt-results-w14-small-m900-checkfreq-0-05", "--record", "/home/quynt/results/w14-small/m900/checkfreq-0-05/train.jsonl"]}
+{"t": 1796128232.356375, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 43488}
+{"t": 1796128369.243376, "src": "supervisor", "event": "kill", "incarnation": 0, "at": 129.8623239994049}
+{"t": 1796128369.2443213, "src": "supervisor", "event": "child_start", "incarnation": 1, "pid": 43610}
+{"t": 1796130058.4505222, "src": "supervisor", "event": "kill", "incarnation": 1, "at": 1822.003145456314}
+{"t": 1796130058.4514678, "src": "supervisor", "event": "child_start", "incarnation": 2, "pid": 44977}
+{"t": 1796131355.7817924, "src": "supervisor", "event": "kill", "incarnation": 2, "at": 3120.6751725673676}
+{"t": 1796131355.7827086, "src": "supervisor", "event": "child_start", "incarnation": 3, "pid": 46161}
+{"t": 1796131618.867563, "src": "supervisor", "event": "kill", "incarnation": 3, "at": 3385.6925806999207}
+{"t": 1796131618.8684652, "src": "supervisor", "event": "child_start", "incarnation": 4, "pid": 46383}
+{"t": 1796131842.2128787, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 3609.8573088645935}
