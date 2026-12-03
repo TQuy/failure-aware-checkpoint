@@ -68,6 +68,20 @@ class AccountingEdgeCases(unittest.TestCase):
         self.assertAlmostEqual(r["restart_s"], 9)
         self.assertAlmostEqual(r["residual_s"], 0)
 
+    def test_run_ends_after_restore_before_a_step(self):
+        # life 0 kept step 10 and was killed at 25; life 1 restored step 10
+        # at 98 and the run ended at 100 before it took a step
+        sup = [{"t": 0, "event": "run_start"}, {"t": 25, "event": "kill", "at": 25},
+               {"t": 100, "event": "run_end"}]
+        train = [{"t": 0, "event": "start"}, *steps(1, 20, 1),
+                 {"t": 26, "event": "start"}, {"t": 98, "event": "restore", "step": 10}]
+        r = self.run_case(sup, train)
+        self.assertEqual(r["final_step"], 10)
+        self.assertAlmostEqual(r["lost_s"], 90)      # 100 s of wall time, 10 useful steps
+        self.assertAlmostEqual(r["redone_s"], 15)
+        self.assertAlmostEqual(r["restart_s"], 75)   # 25 to the end at 100
+        self.assertAlmostEqual(r["residual_s"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

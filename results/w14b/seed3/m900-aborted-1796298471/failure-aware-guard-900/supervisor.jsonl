@@ -1,0 +1,22 @@
+{"t": 1796290874.6351771, "src": "supervisor", "event": "run_start", "duration": 7200.0, "kills": [244.5860729103015, 951.7748275290958, 1367.5426956563874, 2201.0679444933708, 3085.5446644740055, 3146.5417455914603, 3158.4716580116315, 4793.669986171249, 5063.879254149221, 5304.183994123181], "cmd": ["python3", "examples/train_gpt2.py", "--model", "gpt2-large", "--policy", "failure-aware-guard:900", "--grad-ckpt", "--batch", "4", "--seq", "512", "--seed", "0", "--data-dir", "/home/quynt/data", "--ckpt-dir", "/mnt/store/ckpt--home-quynt-results-w14b-seed3-m900-failure-aware-guard-900", "--record", "/home/quynt/results/w14b-seed3/m900/failure-aware-guard-900/train.jsonl"]}
+{"t": 1796290874.6359303, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 19274}
+{"t": 1796291136.1067505, "src": "supervisor", "event": "kill", "incarnation": 0, "at": 244.58651566505432}
+{"t": 1796291136.1084168, "src": "supervisor", "event": "child_start", "incarnation": 1, "pid": 19484}
+{"t": 1796291836.1666634, "src": "supervisor", "event": "kill", "incarnation": 1, "at": 951.7753829956055}
+{"t": 1796291836.1683664, "src": "supervisor", "event": "child_start", "incarnation": 2, "pid": 20013}
+{"t": 1796292252.0734293, "src": "supervisor", "event": "kill", "incarnation": 2, "at": 1367.5433189868927}
+{"t": 1796292252.0751104, "src": "supervisor", "event": "child_start", "incarnation": 3, "pid": 20331}
+{"t": 1796293085.616517, "src": "supervisor", "event": "kill", "incarnation": 3, "at": 2201.068157196045}
+{"t": 1796293085.6184323, "src": "supervisor", "event": "child_start", "incarnation": 4, "pid": 20982}
+{"t": 1796293970.3761358, "src": "supervisor", "event": "kill", "incarnation": 4, "at": 3085.545328140259}
+{"t": 1796293970.3825958, "src": "supervisor", "event": "child_start", "incarnation": 5, "pid": 21642}
+{"t": 1796294021.3716114, "src": "supervisor", "event": "kill", "incarnation": 5, "at": 3146.542111635208}
+{"t": 1796294021.3724437, "src": "supervisor", "event": "child_start", "incarnation": 6, "pid": 21690}
+{"t": 1796294033.3938394, "src": "supervisor", "event": "kill", "incarnation": 6, "at": 3158.472023963928}
+{"t": 1796294033.3945775, "src": "supervisor", "event": "child_start", "incarnation": 7, "pid": 21709}
+{"t": 1796295671.692111, "src": "supervisor", "event": "kill", "incarnation": 7, "at": 4793.670484542847}
+{"t": 1796295671.6938403, "src": "supervisor", "event": "child_start", "incarnation": 8, "pid": 22937}
+{"t": 1796295948.708024, "src": "supervisor", "event": "kill", "incarnation": 8, "at": 5063.879791498184}
+{"t": 1796295948.7096827, "src": "supervisor", "event": "child_start", "incarnation": 9, "pid": 23164}
+{"t": 1796296182.2031856, "src": "supervisor", "event": "kill", "incarnation": 9, "at": 5304.184449672699}
+{"t": 1796296182.2048957, "src": "supervisor", "event": "child_start", "incarnation": 10, "pid": 23341}

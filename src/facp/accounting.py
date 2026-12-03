@@ -77,7 +77,20 @@ def account(train_record: str | Path, supervisor_record: str | Path,
         """The first `event` in a life after life i (a life may be killed before it logs one)."""
         return next((e for inc in incarnations[i + 1:] for e in inc if e["event"] == event), None)
 
-    final_step = max(e["step"] for e in incarnations[-1] if e["event"] == "step_time")
+    last_steps = [e["step"] for e in incarnations[-1] if e["event"] == "step_time"]
+    if last_steps:
+        final_step = max(last_steps)
+    else:
+        # the run ended after the last kill but before the new life took a step:
+        # the progress kept is the step it restored (or, if the restore never
+        # finished, the newest checkpoint written before that kill)
+        restored = next((e for e in incarnations[-1] if e["event"] == "restore"), None)
+        if restored is not None:
+            final_step = restored["step"]
+        else:
+            last_kill_t = start["t"] + kills[-1]["at"] if kills else end["t"]
+            final_step = max((e["step"] for e in events if e["event"] == "write_end" and e["t"] < last_kill_t),
+                             default=0)
     useful = final_step * clean_step
     lost = wall - useful
 
@@ -109,6 +122,9 @@ def account(train_record: str | Path, supervisor_record: str | Path,
                 if i + 1 < len(kills):  # killed again before a step: count up to that kill
                     resumed = min(resumed, start["t"] + kills[i + 1]["at"])
                 restart += max(0.0, resumed - kill_t)
+            elif i + 1 == len(kills):
+                # no step after the last kill: the run ended while restarting
+                restart += max(0.0, end["t"] - kill_t)
 
     hours = wall / 3600.0
     parts = {"stall": stall, "slowdown": slowdown, "redone": redone, "restart": restart}

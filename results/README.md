@@ -46,3 +46,17 @@ together with section 4 of `w14_table.md`.
 In the kill-free runs the accounting residual (up to 18 s) is the end of the
 run: the 1-hour limit stops training while a write is in flight and the
 process waits for it before exiting.
+
+## Week 14b review runs, 3 December 2026
+
+`w14b/seedN/` holds seed N of the runs asked for by the 3 December review,
+each seed on its own pair and boot, with the same kill times as the Week 13
+run of that seed and rate: the failure-aware rule without the slowdown term
+(`m900/failure-aware-noslow-900`) and with the restore guard
+(`m900/failure-aware-guard-900`) at one failure per 15 minutes, and DCP
+every 86 steps (`m3600/dcp-86`) at one per hour. Lost time is measured
+against each boot's own reference run.
+
+`w14b/w14b_table.md` is built by `python experiments/w14b_table.py results`.
+It compares each new run with the Week 13 run of the same seed and rate, and
+tests the restart-aware model on the new runs with the Week 13 inputs.

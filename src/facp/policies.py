@@ -7,7 +7,7 @@ until the next save. The adaptive policies read the measured costs from
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from facp.cost_model import SaveCosts, checkfreq_steps, failure_aware_steps
 
@@ -26,10 +26,19 @@ class Measured:
     # GPT-2 large. Kept in the running average, it held CheckFreq 1% at
     # 80-110 steps for the first 25 minutes of each run, so it is dropped.
     skip_first: tuple = ("stall",)
+    # Restore guard: the first steps after a restore run 5-10% faster than
+    # the rest (Week 13 records), which pulled the clean step down and pushed
+    # the slowdown estimate to 10-15%. With guard_steps > 0, that many step
+    # samples after a restore are ignored and the pre-failure averages kept.
+    guard_steps: int = 0
+    _guard_left: int = 0
     _seen: set = field(default_factory=set)
     _skipped: set = field(default_factory=set)
 
     def update(self, name: str, value: float) -> None:
+        if name in ("step_clean", "step_writing") and self._guard_left > 0:
+            self._guard_left -= 1
+            return
         if name in self.skip_first and name not in self._skipped:
             self._skipped.add(name)
             return
@@ -60,6 +69,7 @@ class Measured:
             setattr(self, k, v)
             if v is not None:
                 self._seen.add(k)
+        self._guard_left = self.guard_steps
 
 
 class Policy:
@@ -96,22 +106,42 @@ class CheckFreq(Policy):
 
 
 class FailureAware(Policy):
-    """Interval that minimises L(T) at the given failure rate."""
+    """Interval that minimises L(T) at the given failure rate.
 
-    def __init__(self, mtbf_seconds: float, first_steps: int = 10):
+    variant "noslow" leaves the slowdown term out of the save cost (the
+    ablation); variant "guard" ignores the first steps after a restore when
+    estimating step times (the restore guard). Both are Week 14 fixes asked
+    for by the 3 December review.
+    """
+
+    GUARD_STEPS = 30  # Week 13: steps after a restore run fast for about 30 steps
+
+    def __init__(self, mtbf_seconds: float, first_steps: int = 10, variant: str = ""):
         super().__init__(first_steps)
+        if variant not in ("", "noslow", "guard"):
+            raise ValueError(f"unknown variant {variant!r}")
         self.failure_rate = 1.0 / mtbf_seconds
-        self.name = f"failure-aware-{mtbf_seconds:g}"
+        self.variant = variant
+        self.restore_guard_steps = self.GUARD_STEPS if variant == "guard" else 0
+        self.name = f"failure-aware{'-' + variant if variant else ''}-{mtbf_seconds:g}"
 
     def interval_steps(self, measured: Measured) -> int:
         if not measured.ready():
             return self.first_steps
-        return failure_aware_steps(measured.costs(), self.failure_rate)
+        costs = measured.costs()
+        if self.variant == "noslow":
+            costs = replace(costs, slowdown=0.0)
+        return failure_aware_steps(costs, self.failure_rate)
 
 
 def from_spec(spec: str) -> Policy:
-    """Parse 'fixed:40', 'checkfreq:0.01', 'failure-aware:3600' or 'dcp:40'."""
+    """Parse 'fixed:40', 'checkfreq:0.01', 'failure-aware:3600' or 'dcp:40'.
+
+    'failure-aware-noslow:900' and 'failure-aware-guard:900' are the variants.
+    """
     kind, _, arg = spec.partition(":")
+    if kind in ("failure-aware-noslow", "failure-aware-guard"):
+        return FailureAware(float(arg), variant=kind.rsplit("-", 1)[1])
     if kind in ("fixed", "dcp"):
         return Fixed(int(arg))
     if kind == "checkfreq":

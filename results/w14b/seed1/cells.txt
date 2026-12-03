@@ -1,0 +1,1 @@
+ref failure-aware-noslow:900@900 failure-aware-guard:900@900 dcp:86@3600

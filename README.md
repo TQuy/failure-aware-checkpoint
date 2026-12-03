@@ -40,6 +40,8 @@ Every policy sees the same seeded failure times. Lost time is computed from the 
 | Lost-time accounting (`src/facp/accounting.py`) | Done; the four parts explain the measured loss to within a few seconds |
 | Baseline runs (GPT-2 large, one T4) | Done 15–16 November, three seeds at one failure per hour; table in [`results/baseline_table.md`](results/baseline_table.md), notes in [`results/README.md`](results/README.md) |
 | Failure-aware rule against the baselines, at one failure per 15 and per 60 minutes | Done 26–27 November, five seeds, all four policies at both rates in one boot per seed; the cost model checked against each run. Tables in [`results/w13/w13_table.md`](results/w13/w13_table.md) |
+| Saving cost without kills at the rare-failure intervals, and a GPT-2 small repeat | Done 1 December, one boot; table in [`results/w14/w14_table.md`](results/w14/w14_table.md) |
+| Two fixed versions of the failure-aware rule (no slowdown term; restore guard) and DCP every 86 steps, on the Week 13 kill times | Done 3–4 December, three seeds; the restart-aware model tested on these runs. Table in [`results/w14b/w14b_table.md`](results/w14b/w14b_table.md) |
 
 ## Running it
 

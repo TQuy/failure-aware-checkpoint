@@ -75,7 +75,7 @@ class _Base:
         self.optimizer = optimizer
         self.policy = policy
         self.record = record
-        self.measured = Measured()
+        self.measured = Measured(guard_steps=getattr(policy, "restore_guard_steps", 0))
         self.next_save = policy.first_steps
         self._writing = threading.Event()
 
