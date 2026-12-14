@@ -1,0 +1,42 @@
+[2026-12-15 02:34:34] start: seeds 1 2 3 4 5, deadline 2026-12-15 09:34:32
+[2026-12-15 02:34:34] seed 1 ref: start (300 s)
+[2026-12-15 02:39:34] seed 1 ref: end, kills 0 lost 2 s/h
+[2026-12-15 02:39:34] seed 1 fa: start (1200 s)
+[2026-12-15 02:59:35] seed 1 fa: end, kills 7 lost 363 s/h
+[2026-12-15 02:59:35] seed 1 cf1: start (1200 s)
+[2026-12-15 03:19:36] seed 1 cf1: end, kills 7 lost 537 s/h
+[2026-12-15 03:19:36] seed 1 cf5: start (1200 s)
+[2026-12-15 03:39:39] seed 1 cf5: end, kills 7 lost 583 s/h
+[2026-12-15 03:39:39] seed 2 ref: start (300 s)
+[2026-12-15 03:44:39] seed 2 ref: end, kills 0 lost 3 s/h
+[2026-12-15 03:44:39] seed 2 cf1: start (1200 s)
+[2026-12-15 04:04:40] seed 2 cf1: end, kills 4 lost 202 s/h
+[2026-12-15 04:04:40] seed 2 cf5: start (1200 s)
+[2026-12-15 04:24:42] seed 2 cf5: end, kills 4 lost 373 s/h
+[2026-12-15 04:24:42] seed 2 fa: start (1200 s)
+[2026-12-15 04:44:43] seed 2 fa: end, kills 4 lost 257 s/h
+[2026-12-15 04:44:43] seed 3 ref: start (300 s)
+[2026-12-15 04:49:43] seed 3 ref: end, kills 0 lost 3 s/h
+[2026-12-15 04:49:43] seed 3 cf5: start (1200 s)
+[2026-12-15 05:09:46] seed 3 cf5: end, kills 10 lost 631 s/h
+[2026-12-15 05:09:46] seed 3 fa: start (1200 s)
+[2026-12-15 05:29:47] seed 3 fa: end, kills 10 lost 485 s/h
+[2026-12-15 05:29:47] seed 3 cf1: start (1200 s)
+[2026-12-15 05:49:48] seed 3 cf1: end, kills 10 lost 590 s/h
+[2026-12-15 05:49:48] seed 4 ref: start (300 s)
+[2026-12-15 05:54:48] seed 4 ref: end, kills 0 lost 2 s/h
+[2026-12-15 05:54:48] seed 4 fa: start (1200 s)
+[2026-12-15 06:14:49] seed 4 fa: end, kills 8 lost 441 s/h
+[2026-12-15 06:14:49] seed 4 cf1: start (1200 s)
+[2026-12-15 06:34:50] seed 4 cf1: end, kills 8 lost 582 s/h
+[2026-12-15 06:34:50] seed 4 cf5: start (1200 s)
+[2026-12-15 06:54:53] seed 4 cf5: end, kills 8 lost 588 s/h
+[2026-12-15 06:54:53] seed 5 ref: start (300 s)
+[2026-12-15 06:59:53] seed 5 ref: end, kills 0 lost 4 s/h
+[2026-12-15 06:59:53] seed 5 cf1: start (1200 s)
+[2026-12-15 07:19:54] seed 5 cf1: end, kills 3 lost 304 s/h
+[2026-12-15 07:19:54] seed 5 cf5: start (1200 s)
+[2026-12-15 07:39:56] seed 5 cf5: end, kills 3 lost 377 s/h
+[2026-12-15 07:39:56] seed 5 fa: start (1200 s)
+[2026-12-15 07:59:56] seed 5 fa: end, kills 3 lost 225 s/h
+[2026-12-15 07:59:56] all seeds finished

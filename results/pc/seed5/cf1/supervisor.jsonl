@@ -1,0 +1,9 @@
+{"t": 1797285593.5941098, "src": "supervisor", "event": "run_start", "duration": 1200.0, "kills": [175.54488646759086, 419.2595605698643, 704.6837548411982], "cmd": ["python", "examples/train_gpt2.py", "--model", "gpt2", "--batch", "2", "--seq", "256", "--grad-ckpt", "--policy", "checkfreq:0.01", "--seed", "0", "--ckpt-dir", "/home/quynt/Documents/Soongsil/courses/2026 Autumn/ML & AI/final project/failure-aware-checkpoint/.pc-ckpt", "--record", "/home/quynt/Documents/Soongsil/courses/2026 Autumn/ML & AI/final project/failure-aware-checkpoint/results/pc/seed5/cf1/train.jsonl", "--data-dir", "/home/quynt/Documents/Soongsil/courses/2026 Autumn/ML & AI/final project/failure-aware-checkpoint/demo/data"]}
+{"t": 1797285593.5946493, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 184952}
+{"t": 1797285769.5216522, "src": "supervisor", "event": "kill", "incarnation": 0, "at": 175.54498934745789}
+{"t": 1797285769.5224228, "src": "supervisor", "event": "child_start", "incarnation": 1, "pid": 186339}
+{"t": 1797286013.265243, "src": "supervisor", "event": "kill", "incarnation": 1, "at": 419.25960516929626}
+{"t": 1797286013.2660866, "src": "supervisor", "event": "child_start", "incarnation": 2, "pid": 188264}
+{"t": 1797286298.6830816, "src": "supervisor", "event": "kill", "incarnation": 2, "at": 704.6838524341583}
+{"t": 1797286298.6839108, "src": "supervisor", "event": "child_start", "incarnation": 3, "pid": 190525}
+{"t": 1797286794.1093326, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 1200.5152208805084}

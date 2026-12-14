@@ -1,0 +1,16 @@
+{
+  "wall_s": 296.08180952072144,
+  "startup_s": 4.132497549057007,
+  "kills": 0,
+  "early_kills": 0,
+  "final_step": 1267,
+  "clean_step_s": 0.2334957700502054,
+  "lost_s": 0.24266886711120605,
+  "lost_s_per_hour": 2.950562626641884,
+  "stall_s": 0.0,
+  "slowdown_s": 0.0,
+  "redone_s": 0.0,
+  "restart_s": 0.0,
+  "residual_s": 0.24266886711120605,
+  "saves": 0
+}

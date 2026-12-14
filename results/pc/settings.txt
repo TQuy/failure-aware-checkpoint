@@ -1,0 +1,2 @@
+MTBF=180 DURATION=1200 REF=300 SEEDS=1 2 3 4 5 MODEL=--model gpt2 --batch 2 --seq 256 --grad-ckpt
+torch 2.15.0+cu132 NVIDIA GeForce RTX 3050 Laptop GPU

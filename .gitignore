@@ -15,3 +15,4 @@ results/raw/
 # demo output and cached tokens
 demo/run/
 demo/data/
+.pc-ckpt/
