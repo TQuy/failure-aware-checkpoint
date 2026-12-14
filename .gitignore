@@ -11,3 +11,7 @@ checkpoints/
 results/raw/
 *.pt
 *.pt.tmp
+
+# demo output and cached tokens
+demo/run/
+demo/data/

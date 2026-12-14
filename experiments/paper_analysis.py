@@ -262,7 +262,7 @@ def figure(C: float, tau: float, R: float, out: Path) -> None:
     ax1.set_xlim(hrs[0], hrs[-1]), ax1.set_ylim(Cs[0], Cs[-1])
     ax1.set_xlabel("mean time between failures (hours)")
     ax1.set_ylabel("cost of one save C (s)")
-    ax1.set_title(f"(a) predicted gain over CheckFreq 1%, write {tau:.0f} s", fontsize=8, color=ink, loc="left")
+    ax1.set_title(f"(a) MODEL PREDICTION: gain over CheckFreq 1%, write {tau:.0f} s", fontsize=8, color=ink, loc="left")
     cb = fig.colorbar(im, ax=ax1, shrink=0.9, pad=0.01)
     cb.set_label("gain (%)", fontsize=7), cb.ax.tick_params(labelsize=6, colors=muted)
     cb.outline.set_visible(False)
@@ -289,7 +289,7 @@ def figure(C: float, tau: float, R: float, out: Path) -> None:
     ax2.grid(True, which="major", color=grid, lw=0.5)
     ax2.set_xlabel("mean time between failures (hours)")
     ax2.set_ylabel("less lost time than CheckFreq (%)")
-    ax2.set_title("(b) model (lines) and measurements (marks)", fontsize=8, color=ink, loc="left")
+    ax2.set_title("(b) lines: MODEL PREDICTION; marks: measured", fontsize=8, color=ink, loc="left")
     ax2.legend(loc="upper left", fontsize=6.5, frameon=False)
     ax2.text(8, 8, "diamonds: saving part\nmeasured without kills", fontsize=6, color=muted)
     for a in (ax1, ax2):

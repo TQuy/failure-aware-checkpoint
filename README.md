@@ -43,6 +43,8 @@ Every policy sees the same seeded failure times. Lost time is computed from the 
 | Saving cost without kills at the rare-failure intervals, and a GPT-2 small repeat | Done 1 December, one boot; table in [`results/w14/w14_table.md`](results/w14/w14_table.md) |
 | Two fixed versions of the failure-aware rule (no slowdown term; restore guard) and DCP every 86 steps, on the Week 13 kill times | Done 3–4 December, three seeds; the restart-aware model tested on these runs. Table in [`results/w14b/w14b_table.md`](results/w14b/w14b_table.md) |
 | Paper analyses: held-out test (inputs from seeds 1–3, predicting seeds 4–5), waiting term, regime map (Figure 1) | Done 11 December, offline from the existing records; `python experiments/paper_analysis.py results`. Output in [`results/paper/paper_analysis.md`](results/paper/paper_analysis.md) |
+| Efficiency table (p50/p95 of step, stall, write, restart; peak memory) | Done 15 December, offline from the Week 13 records; `python experiments/efficiency_table.py results`. Output in [`results/paper/efficiency_table.md`](results/paper/efficiency_table.md) |
+| Live demo (GPT-2 small, two kills, model against measurement, CheckFreq 1% on the same kill times) | Done 15 December; about 2 minutes on a 4 GB laptop GPU. `bash demo/run_demo.sh`; see [`demo/README.md`](demo/README.md) |
 
 ## Running it
 

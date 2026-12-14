@@ -1,0 +1,56 @@
+# Output of `bash demo/run_demo.sh` on a laptop with an RTX 3050 (4 GB), recorded 15 December 2026; the backup video replays this run.
+FAILURE-AWARE CHECKPOINTING: LIVE DEMO
+Model: --model gpt2 --batch 2 --seq 256 --grad-ckpt
+Each run lasts 55s and is killed with SIGKILL at: 20 40 seconds.
+The failure-aware rule is told: one failure every 30s.
+
+=== RUN 1 of 2: FAILURE-AWARE (this project) ===
+[  7.7s] START: no checkpoint yet, training from step 0
+[ 14.3s] first checkpoint finished: write time tau = 3.27s
+[ 14.6s] measured stall s = 0.35s, write tau = 3.27s, step = 0.247s -> rule chose a checkpoint every 19 steps (4.7s)
+[ 20.5s] KILL (SIGKILL) at 20s: the process is gone
+[ 29.8s] RESTART: restored checkpoint of step 20 in 3.7s
+[ 30.2s]   step 21: recomputed loss 8.867028, logged before the kill 8.867028, difference 0.0e+00
+[ 35.3s] measured stall s = 0.35s, write tau = 2.94s, step = 0.235s -> rule chose a checkpoint every 20 steps (4.7s)
+[ 40.5s] KILL (SIGKILL) at 40s: the process is gone
+[ 49.9s] RESTART: restored checkpoint of step 40 in 3.7s
+[ 50.2s]   step 41: recomputed loss 7.840668, logged before the kill 7.840668, difference 0.0e+00
+[ 55.4s] measured stall s = 0.36s, write tau = 2.70s, step = 0.234s -> rule chose a checkpoint every 20 steps (4.7s)
+[ 55.9s] run finished
+RESTORE CHECK: first step after each restore matches its logged loss to 8e-06 (state restored correctly). All 40 redone steps: 36 identical, largest drift 3.3e-04 (non-deterministic GPU kernels).
+
+=== RUN 2 of 2: CHECKFREQ 1% (baseline) ===
+[  6.0s] START: no checkpoint yet, training from step 0
+[ 11.4s] first checkpoint finished: write time tau = 2.17s
+[ 11.9s] measured stall s = 0.38s, write tau = 2.17s, step = 0.240s -> rule chose a checkpoint every 157 steps (37.7s)
+[ 20.5s] KILL (SIGKILL) at 20s: the process is gone
+[ 29.7s] RESTART: restored checkpoint of step 20 in 3.7s
+[ 30.1s]   step 21: recomputed loss 8.867028, logged before the kill 8.867028, difference 0.0e+00
+[ 35.2s] measured stall s = 0.35s, write tau = 2.17s, step = 0.234s -> rule chose a checkpoint every 151 steps (35.4s)
+[ 40.5s] KILL (SIGKILL) at 40s: the process is gone
+[ 49.7s] RESTART: restored checkpoint of step 40 in 3.7s
+[ 50.1s]   step 41: recomputed loss 7.840783, logged before the kill 7.840783, difference 0.0e+00
+[ 55.3s] measured stall s = 0.35s, write tau = 2.16s, step = 0.235s -> rule chose a checkpoint every 151 steps (35.4s)
+[ 55.8s] run finished
+RESTORE CHECK: first step after each restore matches its logged loss to 4e-06 (state restored correctly). All 54 redone steps: 23 identical, largest drift 1.5e-04 (non-deterministic GPU kernels).
+
+RESULT: measured against the cost model (seconds of GPU time lost)
+
+                                     Failure-aware                  CheckFreq 1%          
+                                   measured           model       measured           model
+------------------------------------------------------------------------------------------
+checkpoint every (s)                    4.7                           36.2                
+kills / saves                         2 / 5                          2 / 5                
+redone work, plain model               11.7             9.5           13.6            40.5
+redone, restart-aware                  11.7             9.5           13.6            25.3
+saving (stall+slowdown)                 1.7             1.3            1.7             0.2
+restart                                19.7            19.7           19.4            19.4
+TOTAL LOST                             33.6            30.5           35.4            44.9
+------------------------------------------------------------------------------------------
+Failure-aware: restart-aware redone work is off by -2.2s (-19%); accounting residual +0.5s
+CheckFreq 1%: restart-aware redone work is off by +11.6s (+85%); accounting residual +0.6s
+Both runs saw the same 2 kill times: Failure-aware lost 33.6s, CheckFreq 1% 35.4s. One run each (n = 1): this shows the mechanism, not which rule is better. On GPT-2 large over 5 seeds the rules were not separable.
+Model inputs (stall, write, restart) are measured on the same short run, so this is a fit check, not a forecast.
+With only 2 kills, where a kill lands inside a long interval decides the redone work; the paper's 3-4% comes from 24-63 failures.
+
+Wall clock: 113 seconds.
