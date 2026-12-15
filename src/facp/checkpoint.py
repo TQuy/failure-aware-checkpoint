@@ -179,6 +179,11 @@ class TwoPhaseCheckpointer(_Base):
             torch.save(snapshot, w)
             f.flush()
             os.fsync(f.fileno())
+        # Experiments only: FACP_WRITE_DELAY=seconds makes every write take that much longer,
+        # as slower storage would. The checkpoint is not usable until the delay has passed.
+        delay = float(os.environ.get("FACP_WRITE_DELAY", "0") or 0)
+        if delay > 0:
+            time.sleep(delay)
         os.replace(tmp, self.dir / name)
         _write_json_atomic(self.dir / MANIFEST, {"step": step, "file": name, "bytes": w.bytes, "crc": w.crc})
         self._writing.clear()

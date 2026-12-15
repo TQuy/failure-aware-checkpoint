@@ -1,0 +1,3 @@
+{"t": 1797348912.5049675, "src": "supervisor", "event": "run_start", "duration": 180.0, "kills": [], "cmd": ["python", "examples/train_gpt2.py", "--model", "gpt2", "--batch", "2", "--seq", "256", "--grad-ckpt", "--policy", "none", "--seed", "0", "--ckpt-dir", "./../ckpt-gpu0", "--record", "./results/xover/seed4/ref/train.jsonl", "--data-dir", "./../data"]}
+{"t": 1797348912.5056984, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 2383686}
+{"t": 1797349092.6692955, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 180.1643261909485}

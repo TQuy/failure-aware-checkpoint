@@ -1,0 +1,9 @@
+{"t": 1797350294.6320965, "src": "supervisor", "event": "run_start", "duration": 1200.0, "kills": [292.57481077931806, 698.7659342831071, 1174.47292473533], "cmd": ["python", "examples/train_gpt2.py", "--model", "gpt2", "--batch", "2", "--seq", "256", "--grad-ckpt", "--policy", "fixed:470", "--seed", "0", "--ckpt-dir", "./../ckpt-gpu1", "--record", "./results/xover/seed5/s36/train.jsonl", "--data-dir", "./../data"]}
+{"t": 1797350294.6334362, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 2385175}
+{"t": 1797350587.8211179, "src": "supervisor", "event": "kill", "incarnation": 0, "at": 292.5751693248749}
+{"t": 1797350587.8219202, "src": "supervisor", "event": "child_start", "incarnation": 1, "pid": 2385561}
+{"t": 1797350994.0377924, "src": "supervisor", "event": "kill", "incarnation": 1, "at": 698.7661905288696}
+{"t": 1797350994.038982, "src": "supervisor", "event": "child_start", "incarnation": 2, "pid": 2385964}
+{"t": 1797351469.6860769, "src": "supervisor", "event": "kill", "incarnation": 2, "at": 1174.473031282425}
+{"t": 1797351469.6871276, "src": "supervisor", "event": "child_start", "incarnation": 3, "pid": 2386246}
+{"t": 1797351495.4478638, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 1200.815763950348}

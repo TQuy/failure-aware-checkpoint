@@ -60,3 +60,20 @@ against each boot's own reference run.
 `w14b/w14b_table.md` is built by `python experiments/w14b_table.py results`.
 It compares each new run with the Week 13 run of the same seed and rate, and
 tests the restart-aware model on the new runs with the Week 13 inputs.
+
+## Crossover test, 15–16 December 2026
+
+`xover/seedN/` holds seed N of the test asked for by the paperreview.ai
+review: GPT-2 small on one NVIDIA V100 (32 GB, local disk), one failure per
+300 s on average, 20 minutes per run. Each seed has a 3-minute reference run
+(`ref`) and five cells with a fixed interval: `f9`, `f36`, `f108` (native
+write, about 4.8 s) and `s36`, `s108` (the same write plus a 20 s delay
+injected with `FACP_WRITE_DELAY` before the checkpoint becomes usable). All
+cells of a seed see the same kill times. Three streams ran at once, one per
+GPU, two seeds each; the order of the cells rotates by seed.
+
+`xover/xover_table.md` is built by `python experiments/xover_table.py
+results/xover`. It compares the measured loss and the paired differences
+with the predictions fixed before the runs, checks the model part by part,
+and gives the post hoc model with the measured inputs. Home-directory paths
+in the records were shortened to relative ones; nothing else was edited.

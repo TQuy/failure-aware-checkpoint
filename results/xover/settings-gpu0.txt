@@ -1,0 +1,2 @@
+GPU=0 SEEDS=1 4 MTBF=300 DURATION=1200 REF=180 DELAY=20 CELLS=f9 s36 f108 f36 s108 MODEL=--model gpt2 --batch 2 --seq 256 --grad-ckpt
+torch 2.14.1+cu126 Tesla V100-PCIE-32GB

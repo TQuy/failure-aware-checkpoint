@@ -1,0 +1,17 @@
+{"t": 1797346509.7572753, "src": "supervisor", "event": "run_start", "duration": 1200.0, "kills": [81.5286909701005, 317.2582758430319, 455.8475652187958, 733.6893148311235, 1028.5148881580017, 1048.8472485304865, 1052.8238860038769], "cmd": ["python", "examples/train_gpt2.py", "--model", "gpt2", "--batch", "2", "--seq", "256", "--grad-ckpt", "--policy", "fixed:470", "--seed", "0", "--ckpt-dir", "./../ckpt-gpu2", "--record", "./results/xover/seed3/s36/train.jsonl", "--data-dir", "./../data"]}
+{"t": 1797346509.758013, "src": "supervisor", "event": "child_start", "incarnation": 0, "pid": 2381096}
+{"t": 1797346591.882552, "src": "supervisor", "event": "kill", "incarnation": 0, "at": 81.5290277004242}
+{"t": 1797346591.8834631, "src": "supervisor", "event": "child_start", "incarnation": 1, "pid": 2381255}
+{"t": 1797346827.6528075, "src": "supervisor", "event": "kill", "incarnation": 1, "at": 317.2587242126465}
+{"t": 1797346827.6535478, "src": "supervisor", "event": "child_start", "incarnation": 2, "pid": 2381421}
+{"t": 1797346966.1770942, "src": "supervisor", "event": "kill", "incarnation": 2, "at": 455.847944021225}
+{"t": 1797346966.1779664, "src": "supervisor", "event": "child_start", "incarnation": 3, "pid": 2381527}
+{"t": 1797347244.0569813, "src": "supervisor", "event": "kill", "incarnation": 3, "at": 733.6898465156555}
+{"t": 1797347244.0576415, "src": "supervisor", "event": "child_start", "incarnation": 4, "pid": 2381737}
+{"t": 1797347538.8214197, "src": "supervisor", "event": "kill", "incarnation": 4, "at": 1028.5154004096985}
+{"t": 1797347538.8224182, "src": "supervisor", "event": "child_start", "incarnation": 5, "pid": 2381958}
+{"t": 1797347559.164245, "src": "supervisor", "event": "kill", "incarnation": 5, "at": 1048.8475987911224}
+{"t": 1797347559.165319, "src": "supervisor", "event": "child_start", "incarnation": 6, "pid": 2382026}
+{"t": 1797347562.625698, "src": "supervisor", "event": "kill", "incarnation": 6, "at": 1052.824416399002}
+{"t": 1797347562.6262953, "src": "supervisor", "event": "child_start", "incarnation": 7, "pid": 2382057}
+{"t": 1797347710.523065, "src": "supervisor", "event": "run_end", "reason": "duration", "elapsed": 1200.7657883167267}

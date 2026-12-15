@@ -1,0 +1,26 @@
+[2026-12-15 13:52:04] gpu 1: start: seeds 2 5, deadline 2026-12-15 18:22:02
+[2026-12-15 13:52:04] gpu 1: seed 2 ref: start (180 s, policy none, write delay 0 s)
+[2026-12-15 13:55:05] gpu 1: seed 2 ref: end, kills 0 lost 6 s/h
+[2026-12-15 13:55:05] gpu 1: seed 2 f108: start (1200 s, policy fixed:1414, write delay 0 s)
+[2026-12-15 14:15:06] gpu 1: seed 2 f108: end, kills 1 lost 356 s/h
+[2026-12-15 14:15:06] gpu 1: seed 2 f36: start (1200 s, policy fixed:470, write delay 0 s)
+[2026-12-15 14:35:07] gpu 1: seed 2 f36: end, kills 1 lost 368 s/h
+[2026-12-15 14:35:07] gpu 1: seed 2 s108: start (1200 s, policy fixed:1414, write delay 20 s)
+[2026-12-15 14:55:09] gpu 1: seed 2 s108: end, kills 1 lost 731 s/h
+[2026-12-15 14:55:09] gpu 1: seed 2 f9: start (1200 s, policy fixed:116, write delay 0 s)
+[2026-12-15 15:15:10] gpu 1: seed 2 f9: end, kills 1 lost 418 s/h
+[2026-12-15 15:15:10] gpu 1: seed 2 s36: start (1200 s, policy fixed:470, write delay 20 s)
+[2026-12-15 15:35:11] gpu 1: seed 2 s36: end, kills 1 lost 493 s/h
+[2026-12-15 15:35:12] gpu 1: seed 5 ref: start (180 s, policy none, write delay 0 s)
+[2026-12-15 15:38:12] gpu 1: seed 5 ref: end, kills 0 lost 6 s/h
+[2026-12-15 15:38:12] gpu 1: seed 5 f9: start (1200 s, policy fixed:116, write delay 0 s)
+[2026-12-15 15:58:14] gpu 1: seed 5 f9: end, kills 3 lost 280 s/h
+[2026-12-15 15:58:14] gpu 1: seed 5 s36: start (1200 s, policy fixed:470, write delay 20 s)
+[2026-12-15 16:18:15] gpu 1: seed 5 s36: end, kills 3 lost 494 s/h
+[2026-12-15 16:18:16] gpu 1: seed 5 f108: start (1200 s, policy fixed:1414, write delay 0 s)
+[2026-12-15 16:38:17] gpu 1: seed 5 f108: end, kills 3 lost 483 s/h
+[2026-12-15 16:38:17] gpu 1: seed 5 f36: start (1200 s, policy fixed:470, write delay 0 s)
+[2026-12-15 16:58:18] gpu 1: seed 5 f36: end, kills 3 lost 363 s/h
+[2026-12-15 16:58:18] gpu 1: seed 5 s108: start (1200 s, policy fixed:1414, write delay 20 s)
+[2026-12-15 17:18:19] gpu 1: seed 5 s108: end, kills 3 lost 1254 s/h
+[2026-12-15 17:18:19] gpu 1: all seeds finished

@@ -1,0 +1,26 @@
+[2026-12-15 13:52:04] gpu 0: start: seeds 1 4, deadline 2026-12-15 18:22:02
+[2026-12-15 13:52:04] gpu 0: seed 1 ref: start (180 s, policy none, write delay 0 s)
+[2026-12-15 13:55:05] gpu 0: seed 1 ref: end, kills 0 lost 6 s/h
+[2026-12-15 13:55:05] gpu 0: seed 1 s36: start (1200 s, policy fixed:470, write delay 20 s)
+[2026-12-15 14:15:06] gpu 0: seed 1 s36: end, kills 4 lost 596 s/h
+[2026-12-15 14:15:06] gpu 0: seed 1 f108: start (1200 s, policy fixed:1414, write delay 0 s)
+[2026-12-15 14:35:08] gpu 0: seed 1 f108: end, kills 4 lost 1042 s/h
+[2026-12-15 14:35:08] gpu 0: seed 1 f36: start (1200 s, policy fixed:470, write delay 0 s)
+[2026-12-15 14:55:09] gpu 0: seed 1 f36: end, kills 4 lost 492 s/h
+[2026-12-15 14:55:09] gpu 0: seed 1 s108: start (1200 s, policy fixed:1414, write delay 20 s)
+[2026-12-15 15:15:11] gpu 0: seed 1 s108: end, kills 4 lost 1038 s/h
+[2026-12-15 15:15:11] gpu 0: seed 1 f9: start (1200 s, policy fixed:116, write delay 0 s)
+[2026-12-15 15:35:12] gpu 0: seed 1 f9: end, kills 4 lost 418 s/h
+[2026-12-15 15:35:12] gpu 0: seed 4 ref: start (180 s, policy none, write delay 0 s)
+[2026-12-15 15:38:12] gpu 0: seed 4 ref: end, kills 0 lost 6 s/h
+[2026-12-15 15:38:12] gpu 0: seed 4 s108: start (1200 s, policy fixed:1414, write delay 20 s)
+[2026-12-15 15:58:14] gpu 0: seed 4 s108: end, kills 6 lost 850 s/h
+[2026-12-15 15:58:14] gpu 0: seed 4 f9: start (1200 s, policy fixed:116, write delay 0 s)
+[2026-12-15 16:18:15] gpu 0: seed 4 f9: end, kills 6 lost 603 s/h
+[2026-12-15 16:18:15] gpu 0: seed 4 s36: start (1200 s, policy fixed:470, write delay 20 s)
+[2026-12-15 16:38:17] gpu 0: seed 4 s36: end, kills 6 lost 762 s/h
+[2026-12-15 16:38:17] gpu 0: seed 4 f108: start (1200 s, policy fixed:1414, write delay 0 s)
+[2026-12-15 16:58:18] gpu 0: seed 4 f108: end, kills 6 lost 846 s/h
+[2026-12-15 16:58:18] gpu 0: seed 4 f36: start (1200 s, policy fixed:470, write delay 0 s)
+[2026-12-15 17:18:19] gpu 0: seed 4 f36: end, kills 6 lost 721 s/h
+[2026-12-15 17:18:19] gpu 0: all seeds finished
