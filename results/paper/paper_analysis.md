@@ -94,3 +94,12 @@ Paired differences over five seeds; detectable = (t_0.975 + t_0.80) x sd / sqrt(
 | 60 min | CheckFreq 1% | 15 | 25 s/h (9%) | +1% | 12 |
 | 60 min | CheckFreq 5% | 17 | 28 s/h (10%) | -5% | 13 |
 
+## 5. Restart cap in closed form (added 15 December)
+
+Two-phase Week 13 runs, all five seeds. Per kill, plain: a = tau + T/2; trace cap: min(u, a) with the measured time u since the resume; closed form: exp(-lam R) (1 - exp(-lam a)) / lam, which needs no kill times. tau = 59 s, R = 90 s. Seconds, summed over runs.
+
+| Rate | Kills | Kills during a restart (measured / expected) | Measured | Plain | Trace cap | Closed form |
+|---|---|---|---|---|---|---|
+| 15 min | 114 | 20 / 10.9 | 8856 | 10952 (+24%) | 8560 (-3%) | 9397 (+6%) |
+| 60 min | 33 | 0 / 0.8 | 3263 | 3204 (-2%) | 3204 (-2%) | 3083 (-6%) |
+

@@ -12,8 +12,8 @@ Seeds with all three policies: [1, 2, 3, 4, 5]. Lost time in seconds per hour; l
 
 | Paired difference (positive = failure-aware lost less) | Measured, mean [95% t interval] | Predicted |
 |---|---|---|
-| CheckFreq 1% - failure-aware | +89 [-20, +198] (n = 5, not separable) s/h; +15% of CheckFreq 1% | +165 s/h (+26%) |
-| CheckFreq 5% - failure-aware | +156 [+109, +204] (n = 5) s/h; +31% of CheckFreq 5% | +25 s/h (+5%) |
+| CheckFreq 1% - failure-aware | +89 [-20, +198] (n = 5, not separable) s/h; +20% of CheckFreq 1%'s mean loss (mean of per-seed percentages +15%) | +165 s/h (+26%) |
+| CheckFreq 5% - failure-aware | +156 [+109, +204] (n = 5) s/h; +31% of CheckFreq 5%'s mean loss (mean of per-seed percentages +31%) | +25 s/h (+5%) |
 
 ## 2. The model per part, pilot inputs fixed before the runs
 

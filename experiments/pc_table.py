@@ -69,8 +69,12 @@ def main(root: Path) -> None:
     for b in ("cf1", "cf5"):
         d = [runs[s][b]["lost_s_per_hour"] - runs[s]["fa"]["lost_s_per_hour"] for s in complete]
         rel = [x / runs[s][b]["lost_s_per_hour"] * 100 for x, s in zip(d, complete)]
+        base = statistics.fmean(runs[s][b]["lost_s_per_hour"] for s in complete)
         if d:
-            print(f"| {NAMES[b]} - failure-aware | {ci(d)} s/h; {statistics.fmean(rel):+.0f}% of {NAMES[b]} "
+            # Ratio of means, the same definition as the predicted percentage; the mean of the
+            # per-seed percentages is given in brackets.
+            print(f"| {NAMES[b]} - failure-aware | {ci(d)} s/h; {100 * statistics.fmean(d) / base:+.0f}% of "
+                  f"{NAMES[b]}'s mean loss (mean of per-seed percentages {statistics.fmean(rel):+.0f}%) "
                   f"| {PREDICTED[b] - PREDICTED['fa']:+d} s/h ({100 * (PREDICTED[b] - PREDICTED['fa']) / PREDICTED[b]:+.0f}%) |")
 
     print("\n## 2. The model per part, pilot inputs fixed before the runs\n")

@@ -257,6 +257,7 @@ def figure(C: float, tau: float, R: float, out: Path) -> None:
     for h in (0.25, 1, 6, 24):
         ax1.plot(h, C, "o", ms=5, mfc="white" if h > 1 else ink, mec=ink, mew=1.0)
     ax1.annotate("GPT-2 large, T4\n(measured costs)", (1, C), (0.1, 1.9), fontsize=6.5, color=ink,
+                 bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "none", "alpha": 0.85},
                  arrowprops={"arrowstyle": "-", "color": muted, "lw": 0.5})
     ax1.set_xscale("log"), ax1.set_yscale("log")
     ax1.set_xlim(hrs[0], hrs[-1]), ax1.set_ylim(Cs[0], Cs[-1])
@@ -329,6 +330,38 @@ def sample_size(runs: dict) -> None:
     print()
 
 
+def restart_cap_closed_form(runs: dict) -> None:
+    """Expected restart cap under Poisson kills, without the kill times (added 15 December).
+
+    Kills are fixed in wall-clock time, so a kill can land while the job is still
+    restarting; it then redoes nothing. Otherwise the time u since the resume is
+    exponential (memoryless), and E[min(u, a)] = (1 - exp(-lam a)) / lam. Together:
+    E[redone per kill] = exp(-lam R) (1 - exp(-lam a)) / lam, with a = tau + T / 2.
+    """
+    p = pooled_inputs([r for (pol, _, _), r in runs.items() if KIND[pol] == "two-phase"])
+    tau, R = p["write"], p["restore"]
+    print("## 5. Restart cap in closed form (added 15 December)\n")
+    print("Two-phase Week 13 runs, all five seeds. Per kill, plain: a = tau + T/2; trace cap: "
+          "min(u, a) with the measured time u since the resume; closed form: "
+          "exp(-lam R) (1 - exp(-lam a)) / lam, which needs no kill times. "
+          f"tau = {tau:.0f} s, R = {R:.0f} s. Seconds, summed over runs.\n")
+    print("| Rate | Kills | Kills during a restart (measured / expected) | Measured | Plain | Trace cap | Closed form |")
+    print("|---|---|---|---|---|---|---|")
+    for m in RATES:
+        rs = [r for (pol, mm, _), r in runs.items() if mm == m and KIND[pol] == "two-phase"]
+        lam = 1.0 / m
+        k = sum(r["kills"] for r in rs)
+        meas = sum(r["redone_s"] for r in rs)
+        plain = sum(r["kills"] * (tau + r["interval_s"] / 2) for r in rs)
+        trace = sum(min(u, tau + r["interval_s"] / 2) for r in rs for u in r["since_resume"])
+        closed = sum(r["kills"] * math.exp(-lam * R) * (1 - math.exp(-lam * (tau + r["interval_s"] / 2))) / lam
+                     for r in rs)
+        zero = sum(u < 1 for r in rs for u in r["since_resume"])
+        print(f"| {RATE[m]} | {k} | {zero} / {k * (1 - math.exp(-lam * R)):.1f} | {meas:.0f} | "
+              f"{plain:.0f} ({pct(plain, meas)}) | {trace:.0f} ({pct(trace, meas)}) | {closed:.0f} ({pct(closed, meas)}) |")
+    print()
+
+
 def main(root: Path) -> None:
     runs = {}
     for s in (1, 2, 3, 4, 5):
@@ -344,6 +377,7 @@ def main(root: Path) -> None:
     waiting(runs, root)
     regime(runs, root / "paper")
     sample_size(runs)
+    restart_cap_closed_form(runs)
 
 
 if __name__ == "__main__":
