@@ -63,6 +63,17 @@ One run: GPT-2 small, a checkpoint policy, kills at 60 and 150 seconds, then the
 
 Policies: `none`, `fixed:N` (every N steps), `dcp:N` (PyTorch Distributed Checkpoint `async_save` every N steps), `checkfreq:BUDGET` (for example `checkfreq:0.01`), `failure-aware:MTBF_SECONDS`. With `--mtbf` and `--seed` instead of `--kill-at`, the supervisor draws the kill times, and the same seed gives the same times for every policy.
 
+## Checking the tables from a fresh clone
+
+Every table in `results/` is rebuilt from the committed run records by one script; no GPU is needed and it takes about a minute.
+
+    python -m venv .venv && . .venv/bin/activate
+    pip install -e ".[analysis]"                 # matplotlib and numpy, for Figure 1
+    sha256sum -c SHA256SUMS --quiet              # first: records, tables and Figure 1 are the committed ones
+    bash experiments/rerun_tables.sh             # prints SAME for each of the nine tables
+
+`rerun_tables.sh` compares each rebuilt table with the committed one byte for byte. `SHA256SUMS` lists the SHA-256 of every file in `results/`, including Figure 1. The rerun rewrites Figure 1; it is saved without a creation date, so with the locked matplotlib (3.11.2) it comes out byte-identical, while another matplotlib version gives the same picture with different bytes (checked with 3.11.1). Run the checksum check before the rerun, or restore the figure with `git checkout -- results` after it. `requirements-lock.txt` gives the exact package versions of the environment that rebuilt the tables (Python 3.12.3), and which torch version each GPU run recorded. Seeds: every run's seed and settings are in its folder (`cells.txt`, `settings*.txt`), and the same seed gives the same failure times for every policy.
+
 ## Reproducing the baseline
 
 The baseline table comes from one command per seed on a GPU machine. It runs a thrown-away warm-up, a reference without checkpoints, then CheckFreq at 1% and 5% and DCP every 46 steps, 2 hours each, all killed at the same seeded moments.

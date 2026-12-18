@@ -14,6 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 train = ["torch>=2.4", "transformers>=4.44", "datasets>=2.20"]
+analysis = ["matplotlib>=3.8", "numpy>=1.26"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

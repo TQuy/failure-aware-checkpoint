@@ -296,7 +296,8 @@ def figure(C: float, tau: float, R: float, out: Path) -> None:
     for a in (ax1, ax2):
         a.tick_params(labelsize=7)
     out.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out / "fig1_regime_map.pdf")
+    # No creation date in the files, so a rerun gives byte-identical figures (checked by SHA256SUMS).
+    fig.savefig(out / "fig1_regime_map.pdf", metadata={"CreationDate": None})
     fig.savefig(out / "fig1_regime_map.png", dpi=200)
 
 
